@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Салфетки и набор ZEISS для оптики и электроники в путешествиях</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0E1A26;
+    --bg-elevated:#142536;
+    --bg-elevated-2:#1B3046;
+    --paper:#F4F1E8;
+    --paper-line:#DAD4C2;
+    --text:#E8ECEF;
+    --text-muted:#90A2B2;
+    --text-on-paper:#16222B;
+    --text-on-paper-muted:#5C6A72;
+    --aqua:#6FE7D6;
+    --aqua-dim:#3E8C81;
+    --amber:#FFB454;
+    --amber-dim:#C98A36;
+    --line:rgba(255,255,255,0.12);
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:'IBM Plex Sans', sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{
+    font-family:'Space Grotesk', sans-serif;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .mono{font-family:'IBM Plex Mono', monospace;}
+  a{color:inherit;}
+  img{max-width:100%;display:block;}
+
+  /* ---------- layout shells ---------- */
+  .wrap{max-width:1040px;margin:0 auto;padding:0 28px;}
+  section{padding:84px 0;}
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--aqua);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:1px;background:var(--aqua-dim);
+  }
+
+  /* ---------- lens divider (signature element) ---------- */
+  .lens-divider{
+    display:flex;align-items:center;justify-content:center;
+    padding:36px 0;
+    opacity:0.85;
+  }
+  .lens-divider svg{display:block;}
+
+  /* ---------- hero ---------- */
+  .hero{
+    padding:108px 0 70px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    top:-220px; right:-220px;
+    width:560px;height:560px;
+    border-radius:50%;
+    border:1px solid var(--line);
+    background:radial-gradient(circle at 35% 35%, rgba(111,231,214,0.10), transparent 60%);
+  }
+  .hero::after{
+    content:"";
+    position:absolute;
+    top:-140px; right:-140px;
+    width:380px;height:380px;
+    border-radius:50%;
+    border:1px solid rgba(111,231,214,0.18);
+  }
+  .hero h1{
+    font-size:clamp(34px,5vw,54px);
+    font-weight:600;
+    max-width:760px;
+    color:#fff;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--aqua);
+  }
+  .hero p.lede{
+    margin-top:22px;
+    font-size:18px;
+    color:var(--text-muted);
+    max-width:600px;
+  }
+
+  /* ---------- requirements: checkerboard layout ---------- */
+  .device-tags{
+    display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;
+  }
+  .device-tags span{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    padding:7px 13px;
+    border:1px solid var(--line);
+    border-radius:30px;
+    color:var(--text-muted);
+  }
+
+  .req-board{
+    margin-top:54px;
+    display:grid;
+    grid-template-columns:repeat(6,1fr);
+    gap:18px;
+  }
+  .req-card{
+    position:relative;
+    background:var(--bg-elevated);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:26px 22px;
+    transition:transform 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+  }
+  .req-card:hover{
+    transform:translateY(-6px);
+    border-color:var(--aqua-dim);
+    background:var(--bg-elevated-2);
+  }
+  .req-card .num{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11px;
+    letter-spacing:0.06em;
+    color:var(--aqua);
+    display:inline-block;
+    padding:3px 9px;
+    border:1px solid var(--aqua-dim);
+    border-radius:20px;
+    margin-bottom:14px;
+  }
+  .req-card h4{font-size:16px;color:#fff;margin-bottom:8px;font-weight:600;}
+  .req-card p{margin:0;font-size:13.5px;color:var(--text-muted);}
+
+  /* top row: 3 cards, each spans 2 of 6 cols */
+  .req-card.r1{grid-column:1 / 3;}
+  .req-card.r2{grid-column:3 / 5;}
+  .req-card.r3{grid-column:5 / 7;}
+  /* bottom row: 2 cards, offset to create checkerboard / brick stagger */
+  .req-card.r4{grid-column:2 / 4; margin-top:30px;}
+  .req-card.r5{grid-column:4 / 6; margin-top:-10px;}
+
+  .req-card.r1{transform:translateY(4px);}
+  .req-card.r3{transform:translateY(10px);}
+  .req-card.r1:hover, .req-card.r3:hover{transform:translateY(-2px);}
+
+  @media (max-width:760px){
+    .req-board{grid-template-columns:1fr;}
+    .req-card.r1,.req-card.r2,.req-card.r3,.req-card.r4,.req-card.r5{
+      grid-column:1 / -1; margin-top:0; transform:none !important;
+    }
+  }
+
+  /* ---------- section heading common ---------- */
+  .section-head{max-width:640px;margin-bottom:48px;}
+  .section-head h2{font-size:clamp(26px,3.4vw,36px); color:#fff;}
+  .section-head p{color:var(--text-muted); margin-top:14px; font-size:16px;}
+
+  /* ---------- product card ---------- */
+  .product-card{
+    background:var(--paper);
+    color:var(--text-on-paper);
+    border-radius:18px;
+    padding:34px;
+    margin-bottom:28px;
+    position:relative;
+  }
+  .product-card .plate{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    gap:18px;
+    border-bottom:1px solid var(--paper-line);
+    padding-bottom:20px;
+    margin-bottom:24px;
+  }
+  .product-card .plate h3{
+    font-size:24px;
+    color:var(--text-on-paper);
+  }
+  .product-card .plate .subtitle{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:12.5px;
+    color:var(--text-on-paper-muted);
+    margin-top:6px;
+    letter-spacing:0.02em;
+  }
+  .badge{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+    background:var(--bg);
+    color:var(--aqua);
+    padding:7px 12px;
+    border-radius:30px;
+    white-space:nowrap;
+  }
+
+  .photo-row{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:14px;
+    margin-bottom:24px;
+  }
+  .photo-slot{
+    aspect-ratio:1/1;
+    border:1.5px dashed var(--paper-line);
+    border-radius:12px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:6px;
+    color:var(--text-on-paper-muted);
+    background:repeating-linear-gradient(135deg, rgba(22,34,43,0.03) 0 10px, transparent 10px 20px);
+    overflow:hidden;
+  }
+  .photo-slot img{width:100%;height:100%;object-fit:cover;border-radius:10px;}
+  .photo-slot .ph-label{font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.04em;}
+  .photo-slot .ph-sub{font-size:11px;opacity:0.7;}
+
+  .spec-list{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:10px 24px;
+    margin-bottom:22px;
+  }
+  .spec-row{
+    display:flex;
+    justify-content:space-between;
+    border-bottom:1px dotted var(--paper-line);
+    padding-bottom:8px;
+    font-size:14px;
+  }
+  .spec-row .k{color:var(--text-on-paper-muted);}
+  .spec-row .v{font-family:'IBM Plex Mono', monospace; font-weight:500; text-align:right;}
+
+  .body-text{font-size:15px; color:var(--text-on-paper); opacity:0.9; margin-bottom:18px;}
+  .body-text p{margin:0 0 10px;}
+
+  .pros-cons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+    margin-bottom:22px;
+  }
+  .pros-cons .col h4{
+    font-size:11.5px;
+    font-family:'IBM Plex Mono', monospace;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .pros-cons .col.pros h4{color:#1F8C6F;}
+  .pros-cons .col.cons h4{color:#B4632B;}
+  .pros-cons ul{margin:0;padding-left:18px;font-size:14px;color:var(--text-on-paper);}
+  .pros-cons li{margin-bottom:6px;}
+
+  .footnote{
+    font-size:12.5px;
+    color:var(--text-on-paper-muted);
+    background:rgba(22,34,43,0.05);
+    border-left:3px solid var(--amber-dim);
+    padding:10px 14px;
+    border-radius:0 8px 8px 0;
+    margin-bottom:22px;
+  }
+
+  .buy-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .buy-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--bg);
+    color:var(--aqua);
+    text-decoration:none;
+    font-family:'IBM Plex Mono', monospace;
+    font-size:13.5px;
+    font-weight:500;
+    padding:13px 22px;
+    border-radius:10px;
+    border:1px solid var(--bg);
+    transition:transform 0.15s ease, background 0.15s ease;
+  }
+  .buy-btn:hover{
+    background:var(--amber);
+    color:#1A1207;
+    transform:translateY(-2px);
+  }
+  .buy-btn svg{width:14px;height:14px;}
+  .price-note{font-size:12px;color:var(--text-on-paper-muted);}
+
+  .alert-note{
+    font-size:13px;
+    color:#7A3B12;
+    background:#FBE5C8;
+    border:1px solid #E8B97A;
+    padding:12px 16px;
+    border-radius:10px;
+    margin-top:16px;
+    line-height:1.55;
+  }
+  .alert-note b{display:block;font-family:'IBM Plex Mono', monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;margin-bottom:4px;}
+
+  /* ---------- intro paragraph blocks on dark bg ---------- */
+  .lead-block{max-width:680px;margin-bottom:36px;}
+  .lead-block p{color:var(--text-muted); font-size:16px; margin:0 0 14px;}
+  .lead-block strong{color:var(--text);}
+
+  /* ---------- comparison table ---------- */
+  .compare-wrap{
+    overflow-x:auto;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+  }
+  table.compare{
+    width:100%;
+    border-collapse:collapse;
+    min-width:560px;
+  }
+  table.compare th, table.compare td{
+    padding:14px 18px;
+    text-align:left;
+    font-size:14px;
+    border-bottom:1px solid var(--line);
+  }
+  table.compare th{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    text-transform:uppercase;
+    letter-spacing:0.05em;
+    color:var(--aqua);
+    background:var(--bg-elevated);
+  }
+  table.compare td.param{color:var(--text-muted); font-family:'IBM Plex Mono', monospace; font-size:13px;}
+  table.compare td.stars{letter-spacing:1px; color:var(--amber);}
+  table.compare tr:last-child td{border-bottom:none;}
+  table.compare tbody tr:hover{background:rgba(111,231,214,0.04);}
+
+  /* ---------- kit / recommendation ---------- */
+  .kit-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:24px;
+    margin-top:30px;
+  }
+  .kit-card{
+    background:var(--bg-elevated);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:28px;
+  }
+  .kit-card .tag{
+    font-family:'IBM Plex Mono', monospace;
+    font-size:11.5px;
+    color:var(--amber);
+    letter-spacing:0.06em;
+    text-transform:uppercase;
+  }
+  .kit-card h4{font-size:19px;margin-top:10px;color:#fff;}
+  .kit-card p{font-size:14px;color:var(--text-muted);margin-top:10px;}
+  .kit-card ul{margin:14px 0 0;padding-left:18px;font-size:13.5px;color:var(--text-muted);}
+  .kit-card li{margin-bottom:6px;}
+
+  .final-banner{
+    margin-top:40px;
+    padding:30px 32px;
+    border-radius:var(--radius);
+    background:linear-gradient(120deg, rgba(111,231,214,0.10), rgba(255,180,84,0.06));
+    border:1px solid var(--line);
+  }
+  .final-banner p{margin:0;color:var(--text); font-size:15.5px;}
+  .final-banner b{color:var(--aqua);}
+
+  footer{
+    padding:50px 0 70px;
+    border-top:1px solid var(--line);
+    margin-top:20px;
+  }
+  footer p{font-size:12.5px;color:var(--text-muted); max-width:680px;}
+  footer .ts{font-family:'IBM Plex Mono', monospace; color:var(--aqua); font-size:11.5px; margin-bottom:10px;}
+
+  @media (max-width:680px){
+    .spec-list{grid-template-columns:1fr;}
+    .pros-cons{grid-template-columns:1fr;}
+    .kit-grid{grid-template-columns:1fr;}
+    section{padding:56px 0;}
+    .hero{padding:70px 0 40px;}
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ HERO ============ -->
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">гид для путешественника · оптика и электроника</div>
+    <h1>Салфетки и набор <em>ZEISS</em> для линз и экранов в дороге</h1>
+    <p class="lede">Что брать с собой: одноразовые салфетки на каждый день или многоразовый Lens Care Pack для долгих поездок — сравнение и актуальные ссылки.</p>
+  </div>
+</header>
+
+<!-- ============ ПОЧЕМУ САЛФЕТКИ — ШАХМАТНАЯ ДОСКА ============ -->
+<section id="why">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">01 — зачем</div>
+      <h2>Почему одноразовые салфетки — оптимальное решение в дороге</h2>
+      <p>В поездке регулярно нужно протирать сразу несколько типов поверхностей — и для каждой не наносить спрей заново.</p>
+    </div>
+
+    <div class="device-tags">
+      <span>очки</span><span>солнцезащитные очки</span><span>смартфон</span><span>ноутбук</span>
+      <span>планшет</span><span>часы</span><span>объективы камер</span><span>экраны в самолёте</span><span>экшн-камеры</span>
+    </div>
+
+    <div class="req-board">
+      <div class="req-card r1"><div class="num">001</div><h4>Компактность</h4><p>Несколько салфеток занимают меньше места, чем флакон спрея.</p></div>
+      <div class="req-card r2"><div class="num">002</div><h4>Ноль протечек</h4><p>Спрей может протечь в сумке. У одноразовой салфетки этой проблемы просто нет.</p></div>
+      <div class="req-card r3"><div class="num">003</div><h4>Безопасность для покрытий</h4><p>Не повреждает антибликовые, олеофобные и AR-покрытия.</p></div>
+      <div class="req-card r4"><div class="num">004</div><h4>Использование где угодно</h4><p>В самолёте, такси, отеле — открыл и протёр за секунды.</p></div>
+      <div class="req-card r5"><div class="num">005</div><h4>Минимум багажа</h4><p>Не нужно отдельно носить микрофибру и спрей.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="lens-divider">
+  <svg width="120" height="60" viewBox="0 0 120 60" fill="none">
+    <circle cx="60" cy="30" r="26" stroke="#3E8C81" stroke-width="1"/>
+    <circle cx="60" cy="30" r="16" stroke="#6FE7D6" stroke-width="1"/>
+    <circle cx="60" cy="30" r="2.5" fill="#6FE7D6"/>
+    <line x1="0" y1="30" x2="28" y2="30" stroke="#1B3046" stroke-width="1"/>
+    <line x1="92" y1="30" x2="120" y2="30" stroke="#1B3046" stroke-width="1"/>
+  </svg>
+</div>
+
+<!-- ============ ZEISS WIPES — ОБЪЕДИНЁННЫЙ БОРД ============ -->
+<section id="zeiss-wipes">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">02 — на каждый день</div>
+      <h2>ZEISS Lens Wipes — универсальное средство</h2>
+      <p>ZEISS — один из крупнейших мировых производителей оптики, поэтому их салфетки традиционно считаются ориентиром для очистки линз и экранов.</p>
+    </div>
+
+    <div class="product-card">
+      <div class="plate">
+        <div>
+          <h3>ZEISS Pre-Moistened Wipes</h3>
+          <div class="subtitle">Универсальные одноразовые салфетки для линз, очков и экранов устройств</div>
+        </div>
+        <span class="badge">очки · телефон · ноутбук · камера</span>
+      </div>
+
+      <div class="photo-row">
+        <div class="photo-slot"><span class="ph-label">ФОТО 1</span><span class="ph-sub">упаковка</span></div>
+        <div class="photo-slot"><span class="ph-label">ФОТО 2</span><span class="ph-sub">салфетка в использовании</span></div>
+      </div>
+
+      <div class="body-text">
+        <p>Универсальная одноразовая салфетка ZEISS для линз и экранов: подходит для очков, солнцезащитных очков, объективов камер, биноклей, экранов смартфонов, планшетов и ноутбуков. Быстро растворяет жир, снимает отпечатки пальцев, не оставляет разводов и быстро высыхает.</p>
+        <p>Принцип максимально простой: открыл → протёр → выбросил. Не нужно носить отдельно микрофибру и спрей — то, что и нужно в дороге.</p>
+      </div>
+
+      <div class="spec-list">
+        <div class="spec-row"><span class="k">Упаковка</span><span class="v">индивидуальная</span></div>
+        <div class="spec-row"><span class="k">Назначение</span><span class="v">линзы + экраны</span></div>
+        <div class="spec-row"><span class="k">Без разводов</span><span class="v">да</span></div>
+        <div class="spec-row"><span class="k">Доступные фасовки</span><span class="v">120 / 200 шт.</span></div>
+      </div>
+
+      <div class="footnote">
+        Линейка ZEISS Pre-Moistened Wipes продаётся в разных фасовках и сериях — у версии на 200 шт. в составе есть изопропиловый спирт (IPA, чуть интенсивнее очистка), у версии на 120 шт. формула без спирта и предназначена в первую очередь для экранов мобильных устройств. Обе одинаково удобны для путешествий.
+      </div>
+
+      <div class="pros-cons">
+        <div class="col pros">
+          <h4>Плюсы</h4>
+          <ul>
+            <li>Высокая эффективность очистки и снятия отпечатков</li>
+            <li>Подходит и для линз, и для экранов устройств</li>
+            <li>Узнаваемый профессиональный бренд</li>
+          </ul>
+        </div>
+        <div class="col cons">
+          <h4>Минусы</h4>
+          <ul>
+            <li>Версия на спиртовой основе агрессивнее безалкогольной</li>
+            <li>Расходный материал — нужно докупать</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="buy-row">
+        <a class="buy-btn" href="https://www.amazon.com/Zeiss-Pre-Moistened-Lens-Cleaning-Wipes/dp/B00GL64QG6" target="_blank" rel="noopener">
+          Купить 200 шт.
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <a class="buy-btn" href="https://www.amazon.com/dp/B074JLVQ8L" target="_blank" rel="noopener">
+          Купить 120 шт.
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+      </div>
+      <div class="price-note" style="margin-top:10px;">200 шт. · ASIN B00GL64QG6 &nbsp;·&nbsp; 120 шт. · ASIN B074JLVQ8L</div>
+    </div>
+
+  </div>
+</section>
+
+<div class="lens-divider">
+  <svg width="120" height="60" viewBox="0 0 120 60" fill="none">
+    <circle cx="60" cy="30" r="26" stroke="#3E8C81" stroke-width="1"/>
+    <circle cx="60" cy="30" r="16" stroke="#6FE7D6" stroke-width="1"/>
+    <circle cx="60" cy="30" r="2.5" fill="#6FE7D6"/>
+    <line x1="0" y1="30" x2="28" y2="30" stroke="#1B3046" stroke-width="1"/>
+    <line x1="92" y1="30" x2="120" y2="30" stroke="#1B3046" stroke-width="1"/>
+  </svg>
+</div>
+
+<!-- ============ ZEISS LENS CARE PACK ============ -->
+<section id="care-pack">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">03 — для долгих поездок</div>
+      <h2>ZEISS Lens Care Pack — многоразовый travel-kit</h2>
+      <p>Это уже не одноразовая салфетка, а полноценный набор: спрей + микрофибра. Экономичнее в долгой поездке, но занимает чуть больше места.</p>
+    </div>
+
+    <div class="product-card">
+      <div class="plate">
+        <div>
+          <h3>ZEISS Lens Care Pack</h3>
+          <div class="subtitle">2 × 8oz спрей-очиститель + микрофибровые салфетки ZEISS</div>
+        </div>
+        <span class="badge">многоразовый набор</span>
+      </div>
+
+      <div class="photo-row">
+        <div class="photo-slot"><span class="ph-label">ФОТО 1</span><span class="ph-sub">набор целиком</span></div>
+        <div class="photo-slot"><span class="ph-label">ФОТО 2</span><span class="ph-sub">спрей + микрофибра в использовании</span></div>
+      </div>
+
+      <div class="body-text">
+        <p>Один из самых популярных наборов ZEISS для ухода за оптикой и электроникой. В комплект входит спрей-очиститель ZEISS и микрофибровая салфетка — компактный формат для переноски. Точный состав комплекта может немного отличаться в зависимости от версии набора.</p>
+        <p>Формула на основе воды, изопропилового спирта (IPA), поверхностно-активных веществ и консервантов — растворяет жир, снимает отпечатки пальцев и пыль, не оставляя разводов после высыхания. Подходит для очков, солнцезащитных очков, объективов камер, смартфонов, планшетов, ноутбуков, часов, экранов автомобиля и оптических приборов.</p>
+      </div>
+
+      <div class="spec-list">
+        <div class="spec-row"><span class="k">Спрей</span><span class="v">2 × 8 oz</span></div>
+        <div class="spec-row"><span class="k">Микрофибра</span><span class="v">многоразовая, стирается</span></div>
+        <div class="spec-row"><span class="k">Состав</span><span class="v">вода, IPA, ПАВ</span></div>
+        <div class="spec-row"><span class="k">Покрытия</span><span class="v">AR, антибликовые</span></div>
+      </div>
+
+      <div class="pros-cons">
+        <div class="col pros">
+          <h4>Плюсы</h4>
+          <ul>
+            <li>Высокое качество очистки — рассчитан на дорогие покрытия</li>
+            <li>Спрей расходуется экономно, микрофибра стирается и служит долго</li>
+            <li>Один набор обслуживает очки, телефон, ноутбук, камеру, часы</li>
+          </ul>
+        </div>
+        <div class="col cons">
+          <h4>Минусы</h4>
+          <ul>
+            <li>Нужно носить бутылочку — есть риск протечки</li>
+            <li>Микрофибру нужно периодически стирать</li>
+            <li>Менее удобен для быстрой очистки в самолёте или на улице</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="buy-row">
+        <a class="buy-btn" href="https://www.amazon.com/dp/B00GPVQVCO" target="_blank" rel="noopener">
+          Купить набор на Amazon
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17 17 7M7 7h10v10"/></svg>
+        </a>
+        <span class="price-note">ASIN B00GPVQVCO</span>
+      </div>
+
+      <div class="alert-note">
+        <b>На заметку перед публикацией</b>
+        На карточке этого товара на Amazon на момент проверки (июль 2026) указан состав «2 × 8oz спрей + 2 микрофибровые салфетки», без одноразовых wipes. Возможно, в вашей версии набора одноразовые салфетки действительно есть — это зависит от региона и партии, как вы и отметили. Стоит свериться с фактической комплектацией перед публикацией.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ СРАВНЕНИЕ ============ -->
+<section id="compare">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">04 — сводка</div>
+      <h2>Lens Wipes vs Lens Care Pack</h2>
+    </div>
+
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead>
+          <tr>
+            <th>Критерий</th>
+            <th>Lens Wipes</th>
+            <th>Lens Care Pack</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td class="param">Перелёты</td><td class="stars">★★★★★</td><td class="stars">★★★</td></tr>
+          <tr><td class="param">Долгие поездки</td><td class="stars">★★★★</td><td class="stars">★★★★★</td></tr>
+          <tr><td class="param">Экономичность</td><td class="stars">★★★</td><td class="stars">★★★★★</td></tr>
+          <tr><td class="param">Компактность</td><td class="stars">★★★★★</td><td class="stars">★★★</td></tr>
+          <tr><td class="param">Скорость использования</td><td class="stars">★★★★★</td><td class="stars">★★★</td></tr>
+          <tr><td class="param">Экологичность</td><td class="stars">★★</td><td class="stars">★★★★★</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ============ ИТОГОВЫЙ НАБОР ============ -->
+<section id="kit">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">05 — рекомендация</div>
+      <h2>Что взять в поездку</h2>
+      <p>Оба формата — премиальный сегмент ZEISS, заметно превосходящий универсальные влажные салфетки. Выбор зависит от типа поездки.</p>
+    </div>
+
+    <div class="kit-grid">
+      <div class="kit-card">
+        <div class="tag">короткие поездки и перелёты</div>
+        <h4>ZEISS Lens Wipes</h4>
+        <p>Быстрая разовая очистка без риска протечки — то, что нужно для самолёта, такси или отеля.</p>
+        <ul>
+          <li>Максимальная компактность</li>
+          <li>Открыл → протёр → выбросил</li>
+          <li>Подходит и для линз, и для экранов</li>
+        </ul>
+      </div>
+      <div class="kit-card">
+        <div class="tag">долгие поездки</div>
+        <h4>ZEISS Lens Care Pack</h4>
+        <p>Многоразовый набор, который экономичнее на долгой дистанции и обслуживает сразу несколько устройств.</p>
+        <ul>
+          <li>Спрей расходуется экономно</li>
+          <li>Микрофибру можно стирать</li>
+          <li>Один набор на весь travel-арсенал</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="final-banner">
+      <p><b>Вывод:</b> для коротких поездок и перелётов удобнее одноразовые ZEISS Lens Wipes, а для длительных путешествий и регулярного использования выгоднее и экологичнее многоразовый ZEISS Lens Care Pack.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="ts">обновлено · июль 2026</div>
+    <p>Информация о составе и комплектации собрана из официальных карточек товаров на Amazon и сайте ZEISS на момент подготовки страницы. Производители периодически меняют упаковку, фасовку и состав — перед покупкой стоит свериться с актуальной карточкой товара по ссылке. Места для фото размечены пунктиром — добавьте по 2 изображения на каждое средство.</p>
+  </div>
+</footer>
+
+</body>
+</html>
